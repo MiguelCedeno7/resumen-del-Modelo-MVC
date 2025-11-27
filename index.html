@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modelo MVC Completo</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+    <h1> Modelo MVC</h1>
+    <p class="subtitulo">Resumen completo, teoría, diagrama y ejemplo práctico</p>
+</header>
+
+<main class="contenedor">
+
+    <!-- HISTORIA -->
+    <section>
+        <h2> Historia del MVC</h2>
+        <p>
+            El patrón MVC fue propuesto en la década de 1970 por Trygve Reenskaug para la programación en Smalltalk.  
+            Su objetivo inicial era separar la lógica de negocio de la interfaz de usuario, facilitando el mantenimiento y la evolución de los sistemas.
+        </p>
+    </section>
+
+    <!-- QUE ES -->
+    <section>
+        <h2> ¿Qué es MVC?</h2>
+        <p>
+            MVC (Model–View–Controller) es un patrón de arquitectura de software que divide una aplicación en tres componentes:
+            <strong>Modelo</strong>, <strong>Vista</strong> y <strong>Controlador</strong>.  
+            Esto permite separar responsabilidades, mejorar el mantenimiento y crear aplicaciones escalables y reutilizables.
+        </p>
+    </section>
+
+    <!-- OBJETIVOS -->
+    <section>
+        <h2> Objetivos del MVC</h2>
+        <ul>
+            <li>Separar la lógica de negocio de la presentación.</li>
+            <li>Facilitar el mantenimiento y la escalabilidad de la aplicación.</li>
+            <li>Permitir que varios desarrolladores trabajen simultáneamente en distintas partes del sistema.</li>
+            <li>Mejorar la reutilización de código.</li>
+        </ul>
+    </section>
+
+    <!-- COMPONENTES -->
+    <section>
+        <h2> Componentes del MVC</h2>
+        <ul>
+            <li><strong>Modelo:</strong> Gestiona los datos, reglas de negocio y lógica interna.</li>
+            <li><strong>Vista:</strong> Muestra información al usuario y representa la interfaz.</li>
+            <li><strong>Controlador:</strong> Recibe acciones del usuario y coordina Modelo y Vista.</li>
+        </ul>
+    </section>
+
+    <!-- VENTAJAS -->
+    <section>
+        <h2> Ventajas del MVC</h2>
+        <ul>
+            <li>Separación clara de responsabilidades.</li>
+            <li>Fácil mantenimiento y ampliación de la aplicación.</li>
+            <li>Reutilización de componentes.</li>
+            <li>Posibilidad de múltiples vistas sobre un mismo modelo.</li>
+            <li>Facilita el trabajo colaborativo en equipos grandes.</li>
+        </ul>
+    </section>
+
+    <!-- DESVENTAJAS -->
+    <section>
+        <h2> Desventajas del MVC</h2>
+        <ul>
+            <li>Puede ser más complejo de implementar en proyectos pequeños.</li>
+            <li>Mayor cantidad de archivos y capas que manejar.</li>
+            <li>Curva de aprendizaje inicial para desarrolladores novatos.</li>
+        </ul>
+    </section>
+
+    <!-- APLICACIONES -->
+    <section>
+        <h2> Aplicaciones comunes</h2>
+        <ul>
+            <li>Frameworks web: Laravel, Django, Ruby on Rails, ASP.NET MVC.</li>
+            <li>Interfaces gráficas de escritorio y móviles.</li>
+            <li>Sistemas donde se requiere separación de presentación y lógica.</li>
+        </ul>
+    </section>
+
+    <!-- DIAGRAMA INTERACTIVO -->
+    <section>
+        <h2> Diagrama del flujo MVC</h2>
+        <svg width="100%" height="250">
+            <!-- Modelo -->
+            <rect x="50" y="100" width="150" height="60" fill="#4f46e5" rx="10" ry="10"></rect>
+            <text x="125" y="135" font-size="16" text-anchor="middle" fill="white">Modelo</text>
+
+            <!-- Vista -->
+            <rect x="400" y="30" width="150" height="60" fill="#16a34a" rx="10" ry="10"></rect>
+            <text x="475" y="65" font-size="16" text-anchor="middle" fill="white">Vista</text>
+
+            <!-- Controlador -->
+            <rect x="400" y="180" width="150" height="60" fill="#f59e0b" rx="10" ry="10"></rect>
+            <text x="475" y="215" font-size="16" text-anchor="middle" fill="white">Controlador</text>
+
+            <!-- Flechas -->
+            <line x1="200" y1="130" x2="400" y2="60" stroke="#000" stroke-width="2" marker-end="url(#arrow)"/>
+            <line x1="200" y1="130" x2="400" y2="210" stroke="#000" stroke-width="2" marker-end="url(#arrow)"/>
+            <line x1="475" y1="90" x2="475" y2="180" stroke="#000" stroke-width="2" marker-end="url(#arrow)"/>
+
+            <!-- Flecha marker -->
+            <defs>
+                <marker id="arrow" markerWidth="10" markerHeight="10" refX="0" refY="3" orient="auto" markerUnits="strokeWidth">
+                    <path d="M0,0 L0,6 L9,3 z" fill="#000" />
+                </marker>
+            </defs>
+        </svg>
+        <p>El Controlador recibe las acciones del usuario y comunica con Modelo y Vista. El Modelo gestiona datos y el flujo se refleja en la Vista.</p>
+    </section>
+
+    <!-- EJEMPLO -->
+    <section>
+        <h2> Ejemplo práctico MVC</h2>
+
+        <button onclick="app.mostrarUsuario()">Mostrar Usuario</button>
+        <p id="resultado" class="caja-result"></p>
+
+        <pre class="codigo">
+class UserModel {
+    constructor() {
+        this.user = { nombre: "Ana", edad: 22 };
+    }
+    obtenerUsuario() { return this.user; }
+}
+
+class UserView {
+    render(usuario) {
+        document.getElementById("resultado").innerHTML =
+            `Nombre: ${usuario.nombre} &lt;br&gt; Edad: ${usuario.edad}`;
+    }
+}
+
+class UserController {
+    constructor(modelo, vista) {
+        this.modelo = modelo;
+        this.vista = vista;
+    }
+    mostrarUsuario() {
+        const datos = this.modelo.obtenerUsuario();
+        this.vista.render(datos);
+    }
+}
+
+const modelo = new UserModel();
+const vista = new UserView();
+const app = new UserController(modelo, vista);
+        </pre>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2025 Modelo MVC – Página Educativa Completa</p>
+</footer>
+
+<script>
+class UserModel {
+    constructor() {
+        this.user = { nombre: "Ana", edad: 22 };
+    }
+    obtenerUsuario() { return this.user; }
+}
+
+class UserView {
+    render(usuario) {
+        document.getElementById("resultado").innerHTML =
+            `Nombre: ${usuario.nombre} <br> Edad: ${usuario.edad}`;
+    }
+}
+
+class UserController {
+    constructor(modelo, vista) {
+        this.modelo = modelo;
+        this.vista = vista;
+    }
+    mostrarUsuario() {
+        const datos = this.modelo.obtenerUsuario();
+        this.vista.render(datos);
+    }
+}
+
+const modelo = new UserModel();
+const vista = new UserView();
+const app = new UserController(modelo, vista);
+</script>
+
+</body>
+</html>
